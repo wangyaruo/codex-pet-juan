@@ -50,7 +50,28 @@
 | `running` | 6 | Codex 正在处理任务 |
 | `review` | 6 | 查看结果、检查输出 |
 
-## 安装方式
+## 安装流程
+
+安装一个 Codex 自定义桌宠，本质上就是完成 4 件事：
+
+1. 下载或准备桌宠资源目录。
+2. 把 `pet.json` 和 `spritesheet.webp` 放进 Codex 的自定义宠物目录。
+3. 在 Codex 配置里选择这个自定义宠物。
+4. 重启 Codex Desktop，或在应用里切换一次桌宠让配置生效。
+
+本宠物的桌宠 ID 是：
+
+```text
+codex-pet-juan
+```
+
+Codex 需要识别的配置值是：
+
+```text
+custom:codex-pet-juan
+```
+
+## macOS / Linux 一键安装
 
 在 macOS 或 Linux 上执行：
 
@@ -61,6 +82,41 @@ cd codex-pet-juan
 ```
 
 安装后如果桌宠没有立即刷新，重启 Codex Desktop，或者在应用里切换一次桌宠。
+
+## Windows 安装
+
+Windows 上可以手动安装，也可以在 PowerShell 里执行下面的命令。
+
+先下载仓库：
+
+```powershell
+git clone https://github.com/wangyaruo/codex-pet-juan.git
+cd codex-pet-juan
+```
+
+复制宠物资源到 Codex 目录：
+
+```powershell
+$petDir = "$env:USERPROFILE\.codex\pets\codex-pet-juan"
+New-Item -ItemType Directory -Force -Path $petDir
+Copy-Item .\pet.json $petDir -Force
+Copy-Item .\spritesheet.webp $petDir -Force
+```
+
+然后编辑这个配置文件：
+
+```text
+C:\Users\你的用户名\.codex\config.toml
+```
+
+确保里面有：
+
+```toml
+[desktop]
+selected-avatar-id = "custom:codex-pet-juan"
+```
+
+如果已经存在 `[desktop]` 段，只需要把其中的 `selected-avatar-id` 改成上面的值。保存后重启 Codex Desktop。
 
 ## 手动安装
 
